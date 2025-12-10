@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block title %}Login - Droni Delivery{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-body p-5">
+                    <h1 class="card-title mb-4 text-center">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </h1>
+                    
+                    <form id="loginForm">
+                        <div class="mb-3">
+                            <label for="loginEmail" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="loginEmail" required>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="loginPassword" class="form-label">Password</label>
+                            <input type="password" class="form-control" id="loginPassword" required>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary w-100 mb-3">
+                            <i class="fas fa-sign-in-alt"></i> Accedi
+                        </button>
+                    </form>
+                    
+                    <hr>
+                    
+                    <p class="text-center mb-0">
+                        Non hai un account? <a href="/register">Registrati qui</a>
+                    </p>
+                </div>
+            </div>
+            
+            <div class="alert alert-info mt-4">
+                <strong>Account Test:</strong>
+                <ul class="mb-0">
+                    <li><strong>Admin:</strong> admin@mail.com / admin123</li>
+                    <li><strong>Cliente:</strong> mario.rossi@mail.com / pass123</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.getElementById('loginForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    
+    const email = document.getElementById('loginEmail').value;
+    const password = document.getElementById('loginPassword').value;
+    
+    try {
+        const response = await fetch('/api/auth/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, password })
+        });
+        
+        const data = await response.json();
+        
+        if (!response.ok) {
+            showAlert('Errore: ' + data.error, 'danger');
+            return;
+        }
+        
+        showAlert('Login riuscito! Redirect in corso...', 'success');
+        
+        // Redirect basato su ruolo
+        setTimeout(() => {
+            if (data.role === 'admin') {
+                window.location.href = '/admin';
+            } else {
+                window.location.href = '/customer';
+            }
+        }, 1000);
+        
+    } catch (error) {
+        showAlert('Errore di connessione', 'danger');
+    }
+});
+</script>
+{% endblock %}

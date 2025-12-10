@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Droni Delivery{% endblock %}
+
+{% block content %}
+<div class="hero-section bg-gradient text-light py-5">
+    <div class="container text-center">
+        <h1 class="display-4 fw-bold mb-4">
+            <i class="fas fa-drone"></i> Sistema Gestione Consegne Droni
+        </h1>
+        <p class="lead mb-4">
+            Consegne veloci e tracciamento in tempo reale tramite droni innovativi
+        </p>
+        <div class="btn-group" role="group">
+            <a href="/login" class="btn btn-primary btn-lg">
+                <i class="fas fa-sign-in-alt"></i> Accedi
+            </a>
+            <a href="/register" class="btn btn-success btn-lg">
+                <i class="fas fa-user-plus"></i> Registrati Gratis
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="container py-5">
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card h-100 text-center">
+                <div class="card-body">
+                    <i class="fas fa-map-marked-alt fa-3x text-primary mb-3"></i>
+                    <h5 class="card-title">Tracciamento Live</h5>
+                    <p class="card-text">Vedi in tempo reale dove si trova il tuo ordine sulla mappa interattiva</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card h-100 text-center">
+                <div class="card-body">
+                    <i class="fas fa-tachometer-alt fa-3x text-success mb-3"></i>
+                    <h5 class="card-title">Consegne Veloci</h5>
+                    <p class="card-text">Droni autonomi che consegnano i tuoi ordini in poche ore</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card h-100 text-center">
+                <div class="card-body">
+                    <i class="fas fa-star fa-3x text-warning mb-3"></i>
+                    <h5 class="card-title">Valutazioni</h5>
+                    <p class="card-text">Condividi la tua esperienza e aiuta gli altri clienti</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="bg-light py-5">
+    <div class="container">
+        <h2 class="text-center mb-4">Come Funziona</h2>
+        <div class="row">
+            <div class="col-md-3 text-center">
+                <div class="step-number">1</div>
+                <h5>Registrati</h5>
+                <p>Crea il tuo account in pochi secondi</p>
+            </div>
+            <div class="col-md-3 text-center">
+                <div class="step-number">2</div>
+                <h5>Ordina</h5>
+                <p>Seleziona gli articoli che desideri</p>
+            </div>
+            <div class="col-md-3 text-center">
+                <div class="step-number">3</div>
+                <h5>Traccia</h5>
+                <p>Segui il tuo ordine in tempo reale</p>
+            </div>
+            <div class="col-md-3 text-center">
+                <div class="step-number">4</div>
+                <h5>Ricevi</h5>
+                <p>Ricevi il tuo ordine rapidamente</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.hero-section {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.step-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: #667eea;
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+</style>
+{% endblock %}

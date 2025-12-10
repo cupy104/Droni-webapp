@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard Cliente - Droni Delivery{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.min.css">
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <div class="row">
+        <div class="col-md-5">
+            <h2><i class="fas fa-box"></i> I Tuoi Ordini</h2>
+            
+            <div id="ordersList" class="list-group mt-3">
+                <!-- Gli ordini verranno caricati qui -->
+            </div>
+            
+            <!-- Dettaglio Ordine -->
+            <div id="orderDetail" class="card mt-4" style="display: none;">
+                <div class="card-header">
+                    <h5 id="detailTitle">Dettaglio Ordine</h5>
+                    <button class="btn btn-sm btn-secondary" onclick="closeDetail()">&times; Chiudi</button>
+                </div>
+                <div class="card-body">
+                    <p><strong>ID:</strong> <span id="detailId"></span></p>
+                    <p><strong>Tipo:</strong> <span id="detailType"></span></p>
+                    <p><strong>Peso:</strong> <span id="detailWeight"></span> kg</p>
+                    <p><strong>Indirizzo:</strong> <span id="detailAddress"></span></p>
+                    <p><strong>Stato:</strong> <span id="detailStatus"></span></p>
+                    
+                    <h6>Prodotti</h6>
+                    <ul id="productsList" class="list-group">
+                    </ul>
+                    
+                    <div id="missionInfo" style="display: none;" class="mt-3 p-3 bg-light rounded">
+                        <h6>Missione</h6>
+                        <p><strong>Drone:</strong> <span id="missionDrone"></span></p>
+                        <p><strong>Pilota:</strong> <span id="missionPilot"></span></p>
+                        <p><strong>Stato:</strong> <span id="missionStatus"></span></p>
+                    </div>
+                    
+                    <!-- Form Valutazione -->
+                    <form id="ratingForm" style="display: none;" class="mt-4 p-3 bg-warning bg-opacity-10 rounded">
+                        <h6><i class="fas fa-star"></i> Valuta questa missione</h6>
+                        <div class="mb-3">
+                            <label for="rating" class="form-label">Valutazione (1-10)</label>
+                            <input type="number" class="form-control" id="rating" min="1" max="10" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="comment" class="form-label">Commento (opzionale)</label>
+                            <textarea class="form-control" id="comment" rows="3"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">
+                            <i class="fas fa-check"></i> Salva Valutazione
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mappa -->
+        <div class="col-md-7">
+            <h2><i class="fas fa-map"></i> Tracking Live</h2>
+            <div id="map" style="height: 600px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.15); margin-top: 1rem;"></div>
+            <p class="text-muted small mt-2" id="trackingStatus">Seleziona un ordine con missione attiva per visualizzare il tracking</p>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.min.js"></script>
+<script src="{{ url_for('static', filename='js/app_client.js') }}"></script>
+
+<script>
+// Carica ordini al load
+document.addEventListener('DOMContentLoaded', () => {
+    loadOrders();
+});
+</script>
+{% endblock %}

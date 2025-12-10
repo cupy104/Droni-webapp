@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block title %}Registrazione - Droni Delivery{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-body p-5">
+                    <h1 class="card-title mb-4 text-center">
+                        <i class="fas fa-user-plus"></i> Registrazione
+                    </h1>
+                    
+                    <form id="registerForm">
+                        <div class="mb-3">
+                            <label for="regName" class="form-label">Nome Completo</label>
+                            <input type="text" class="form-control" id="regName" required>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="regEmail" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="regEmail" required>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="regPassword" class="form-label">Password</label>
+                            <input type="password" class="form-control" id="regPassword" required>
+                            <small class="text-muted">Minimo 6 caratteri</small>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="regPasswordConfirm" class="form-label">Conferma Password</label>
+                            <input type="password" class="form-control" id="regPasswordConfirm" required>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary w-100 mb-3">
+                            <i class="fas fa-user-plus"></i> Registrati
+                        </button>
+                    </form>
+                    
+                    <hr>
+                    
+                    <p class="text-center mb-0">
+                        Hai già un account? <a href="/login">Accedi qui</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.getElementById('registerForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    
+    const name = document.getElementById('regName').value.trim();
+    const email = document.getElementById('regEmail').value.trim();
+    const password = document.getElementById('regPassword').value;
+    const passwordConfirm = document.getElementById('regPasswordConfirm').value;
+    
+    // Validazione
+    if (!name || !email || !password) {
+        showAlert('Compila tutti i campi', 'warning');
+        return;
+    }
+    
+    if (password.length < 6) {
+        showAlert('La password deve avere almeno 6 caratteri', 'warning');
+        return;
+    }
+    
+    if (password !== passwordConfirm) {
+        showAlert('Le password non coincidono', 'warning');
+        return;
+    }
+    
+    try {
+        const response = await fetch('/api/auth/register', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name, email, password })
+        });
+        
+        const data = await response.json();
+        
+        if (!response.ok) {
+            showAlert('Errore: ' + data.error, 'danger');
+            return;
+        }
+        
+        showAlert('Registrazione riuscita! Redirect in corso...', 'success');
+        
+        // Redirect alla dashboard cliente
+        setTimeout(() => {
+            window.location.href = '/customer';
+        }, 1000);
+        
+    } catch (error) {
+        showAlert('Errore di connessione', 'danger');
+    }
+});
+</script>
+{% endblock %}
